@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:tala_app/core/db/cache_helper/cache_helper.dart';
 import 'package:tala_app/core/services/notification_service/push_notification_service.dart';
 import 'package:tala_app/core/services/presence_service.dart';
@@ -82,45 +83,49 @@ class ProfileOptionsList extends StatelessWidget {
                 LocaleKeys.are_you_sure_sign_out.tr(),
               );
               if (result == OkCancelResult.ok) {
-                final result = await showTextInputDialog(
-                  context: context,
-                  title: 'Confirm Password',
-                  message: 'Enter your password to continue',
-                  textFields: [
-                    const DialogTextField(
-                      hintText: 'Password',
-                      obscureText: true,
-                    ),
-                  ],
-                );
-                if (result != null && result.isNotEmpty) {
-                  final password = result.first;
+                // final result = await showTextInputDialog(
+                //   context: context,
+                //   title: 'Confirm Password',
+                //   message: 'Enter your password to continue',
+                //   textFields: [
+                //     const DialogTextField(
+                //       hintText: 'Password',
+                //       obscureText: true,
+                //     ),
+                //   ],
+                // );
+                // if (result != null && result.isNotEmpty) {
+                //   final password = result.first;
 
-                  try {
-                    final user = FirebaseAuth.instance.currentUser!;
+                try {
+                  // final user = FirebaseAuth.instance.currentUser!;
+                  //
+                  // final credential = EmailAuthProvider.credential(
+                  //   email: user.email!,
+                  //   password: password,
+                  // );
 
-                    final credential = EmailAuthProvider.credential(
-                      email: user.email!,
-                      password: password,
-                    );
+                  // await user.reauthenticateWithCredential(credential);
+                  await PresenceService.instance.stop();
+                  await removeFcmTokenOnLogout();
+                  await CacheHelper.removeData(
+                    key: AppConstant.kUserIsComplete,
+                  );
+                  final googleSignIn = GoogleSignIn.instance;
 
-                    await user.reauthenticateWithCredential(credential);
-                    await PresenceService.instance.stop();
-                    await removeFcmTokenOnLogout();
-                    await CacheHelper.removeData(
-                      key: AppConstant.kUserIsComplete,
-                    );
-                    await FirebaseAuth.instance.signOut();
+                  await googleSignIn.signOut();
+                  await FirebaseAuth.instance.signOut();
 
-                    GoRouter.of(context).go(AppRoutes.loginScreen);
-                  } catch (e) {
-                    AppConstant.buildShowSnackBar(
-                      context,
-                      'Wrong password or error occurred',
-                    );
-                  }
+                  GoRouter.of(context).go(AppRoutes.loginScreen);
+                } catch (e) {
+                  print(e);
+                  AppConstant.buildShowSnackBar(
+                    context,
+                    'Wrong password or error occurred',
+                  );
                 }
               }
+              // }
             },
             icon: const Icon(Icons.logout, color: Colors.white),
           ),

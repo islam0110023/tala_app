@@ -26,7 +26,7 @@ abstract class AppConstant {
       'pcsk_BPAiy_BFB9iHbBLspoV4MHyYBkr7NWhhNdDTu7zv5AM4Ew6BFtbmukZw9QVYi1uEvNYmr';
 
   static const apiKeyOpenAi =
-      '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';
+      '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';
   static const kPineconeNameSpaceMatchUser = 'match_user';
   static const kKeySaveScroll = 'save_scroll';
   static const kUserIsComplete = 'user_is_complete';

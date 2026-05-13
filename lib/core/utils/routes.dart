@@ -25,6 +25,7 @@ import 'package:tala_app/feature/chat/presentation/view/chat_view_images.dart';
 import 'package:tala_app/feature/dating/presentation/manager/get_matches_user/get_matches_user_cubit.dart';
 import 'package:tala_app/feature/dating/presentation/manager/get_user_vector/get_user_vector_cubit.dart';
 import 'package:tala_app/feature/dating/presentation/manager/request_connection/request_connection_cubit.dart';
+import 'package:tala_app/feature/event_details/presentation/manager/booking_event_cubit/booking_event_cubit.dart';
 import 'package:tala_app/feature/event_details/presentation/view/event_details_screen.dart';
 import 'package:tala_app/feature/home/presentation/manager/event_cubit/event_cubit.dart';
 import 'package:tala_app/feature/home/presentation/manager/home_cubit/home_cubit.dart';
@@ -309,7 +310,10 @@ class AppRoutes {
       ),
       GoRoute(
         path: eventDetails,
-        builder: (context, state) => const EventDetailsScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => BookingEventCubit(getIt()),
+          child: const EventDetailsScreen(),
+        ),
       ),
       GoRoute(
         path: favoriteEventScreen,

@@ -37,6 +37,10 @@ import 'package:tala_app/feature/dating/domain/usa_case/get_user_vector_use_case
 import 'package:tala_app/feature/dating/domain/usa_case/request_connection_use_case.dart';
 import 'package:tala_app/feature/dating/domain/usa_case/reset_scroll_if_new_day_use_case.dart';
 import 'package:tala_app/feature/dating/domain/usa_case/save_scroll_use_case.dart';
+import 'package:tala_app/feature/event_details/data/data_source/event_details_remote_data_source.dart';
+import 'package:tala_app/feature/event_details/data/repo/event_details_repo_impl.dart';
+import 'package:tala_app/feature/event_details/domain/repo/event_details_repo.dart';
+import 'package:tala_app/feature/event_details/domain/use_case/create_event_booking_use_case.dart';
 import 'package:tala_app/feature/home/data/data_source/home_remote_data_source.dart';
 import 'package:tala_app/feature/home/data/repo/home_repo_impl.dart';
 import 'package:tala_app/feature/home/domain/repo/home_repo.dart';
@@ -88,6 +92,9 @@ void setUpServices() {
   getIt.registerLazySingleton<ProfileHomeRemoteDataSource>(
     () => ProfileHomeRemoteDataSourceImpl(),
   );
+  getIt.registerLazySingleton<EventDetailsRemoteDataSource>(
+    () => EventDetailsRemoteDataSourceImpl(),
+  );
 
   // Repo
   getIt.registerLazySingleton<AuthRepo>(() => AuthRepoImpl(getIt()));
@@ -102,6 +109,9 @@ void setUpServices() {
   getIt.registerLazySingleton<HomeRepo>(() => HomeRepoImpl(getIt()));
   getIt.registerLazySingleton<ProfileHomeRepo>(
     () => ProfileHomeRepoImpl(getIt()),
+  );
+  getIt.registerLazySingleton<EventDetailsRepo>(
+    () => EventDetailsRepoImpl(getIt()),
   );
 
   // UseCases
@@ -142,4 +152,5 @@ void setUpServices() {
   getIt.registerLazySingleton(() => GetTermsConditionsUseCase(getIt()));
   getIt.registerLazySingleton(() => UpdateProfileUseCase(getIt()));
   getIt.registerLazySingleton(() => GetEventsUseCase(getIt()));
+  getIt.registerLazySingleton(() => CreateEventBookingUseCase(getIt()));
 }

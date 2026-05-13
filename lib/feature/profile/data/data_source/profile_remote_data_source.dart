@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:dartz/dartz.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:tala_app/core/model/user_model.dart';
 import 'package:tala_app/core/network/dio_end_piont.dart';
 import 'package:tala_app/core/network/dio_helper.dart';
@@ -24,13 +26,32 @@ class ProfileRemoteDataSourceImpl extends ProfileRemoteDataSource {
 
   @override
   Future<List<double>> createVectorWithAI(String prompt) async {
-    final data = {'model': 'text-embedding-3-small', 'input': prompt};
-    final response = await DioHelper.postData(
-      url: Endpoints.openAiUrl,
-      data: data,
-      token: AppConstant.apiKeyOpenAi,
+    // final data = {'model': 'text-embedding-3-small', 'input': prompt};
+    // final response = await DioHelper.postData(
+    //   url: Endpoints.openAiUrl,
+    //   data: data,
+    //   token: AppConstant.apiKeyOpenAi,
+    // );
+    // return List<double>.from(response.data['data'][0]['embedding']);
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      throw FirebaseFunctionsException(
+        code: 'unauthenticated',
+        message: 'Login required',
+      );
+    }
+
+    // await user.getIdToken(true);
+
+    final functions = FirebaseFunctions.instanceFor(region: 'us-central1');
+    final callable = functions.httpsCallable('createEmbedding');
+    final result = await callable.call({'prompt': prompt});
+
+    final List<double> embeddingVector = List<double>.from(
+      result.data['embedding'],
     );
-    return List<double>.from(response.data['data'][0]['embedding']);
+
+    return embeddingVector;
   }
 
   @override

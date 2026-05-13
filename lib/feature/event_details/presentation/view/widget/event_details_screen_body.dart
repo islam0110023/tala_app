@@ -1,11 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tala_app/core/utils/app_color.dart';
+import 'package:tala_app/core/utils/constants.dart';
 import 'package:tala_app/core/utils/styling.dart';
 import 'package:tala_app/core/widget/custom_arrow_back.dart';
 import 'package:tala_app/core/widget/custom_button.dart';
+import 'package:tala_app/feature/event_details/presentation/manager/booking_event_cubit/booking_event_cubit.dart';
 import 'package:tala_app/feature/home/data/model/event_model/event_model.dart';
 
 class EventDetailsScreenBody extends StatelessWidget {
@@ -246,8 +249,36 @@ class EventDetailsScreenBody extends StatelessWidget {
             ),
           ),
           const RSizedBox(height: 24),
-          CustomButton(onTap: () {}, name: 'Book Now'),
+          CustomButton(
+            onTap: () {
+              context.read<BookingEventCubit>().createEventBooking(
+                eventId: event.id,
+                numberOfTicket: 1,
+              );
+            },
+            name: 'Book Now',
+          ),
           const RSizedBox(height: 32),
+          BlocListener<BookingEventCubit, BookingEventState>(
+            listener: (context, state) {
+              if (state is BookingEventSuccess) {
+                if (context.canPop()) {
+                  context.pop();
+                }
+                print(state.data.toString());
+              }
+              if (state is BookingEventLoading) {
+                AppConstant.showLoadingDialog(context);
+              }
+              if (state is BookingEventFailure) {
+                if (context.canPop()) {
+                  context.pop();
+                }
+                AppConstant.buildShowSnackBar(context, state.errMessage);
+              }
+            },
+            child: const SizedBox.shrink(),
+          ),
         ],
       ),
     );

@@ -2,8 +2,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:tala_app/core/network/dio_end_piont.dart';
-import 'package:tala_app/core/network/dio_helper.dart';
 import 'package:tala_app/core/utils/constants.dart';
 import 'package:tala_app/feature/dating/data/model/match_user_model.dart';
 import 'package:tala_app/feature/dating/domain/entity/match_user_entity.dart';
@@ -21,55 +19,91 @@ abstract class DatingRemoteDataSource {
 class DatingRemoteDataSourceImpl extends DatingRemoteDataSource {
   @override
   Future<UserDataEntity> getUserVector(String uid) async {
-    final data = {
-      'ids': [uid],
-      'includeValues': true,
-      'includeMetadata': true,
-      'namespace': AppConstant.kPineconeNameSpaceMatchUser,
-    };
-    final response = await DioHelper.getData(
-      url: Endpoints.pineconeFetchUrl,
-      data: data,
-      apiKey: AppConstant.pineconeApiKey,
-    );
-    final vector = UserDataEntity(
-      vector: List<num>.from(response.data['vectors'][uid]['values']),
-      gender: response.data['vectors'][uid]['metadata']['profile_gender'],
-    );
+    // final data = {
+    //   'ids': [uid],
+    //   'includeValues': true,
+    //   'includeMetadata': true,
+    //   'namespace': AppConstant.kPineconeNameSpaceMatchUser,
+    // };
+    // final response = await DioHelper.getData(
+    //   url: Endpoints.pineconeFetchUrl,
+    //   data: data,
+    //   apiKey: AppConstant.pineconeApiKey,
+    // );
+    // final vector = UserDataEntity(
+    //   vector: List<num>.from(response.data['vectors'][uid]['values']),
+    //   gender: response.data['vectors'][uid]['metadata']['profile_gender'],
+    // );
+    //
+    // return vector;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      throw FirebaseFunctionsException(
+        code: 'unauthenticated',
+        message: 'Login required',
+      );
+    }
 
+    final functions = FirebaseFunctions.instanceFor(region: 'us-central1');
+    final callable = functions.httpsCallable('getUserVector');
+
+    final result = await callable.call({'uid': uid});
+    final vector = UserDataEntity(
+      vector: List<num>.from(result.data['vector']),
+      gender: result.data['gender'],
+    );
     return vector;
   }
 
   @override
   Future<List<MatchUserEntity>> getMatchesUser(MatchUserParams params) async {
     final noisyVector = AppConstant.addNoise(params.vector, 0.001);
-    final filter = <String, dynamic>{};
-    if (params.interestFilter != null) {
-      filter['passions'] = {'\$eq': params.interestFilter};
+    // final filter = <String, dynamic>{};
+    // if (params.interestFilter != null) {
+    //   filter['passions'] = {'\$eq': params.interestFilter};
+    // }
+    // if (params.excludeIds != null && params.excludeIds!.isNotEmpty) {
+    //   filter['uid'] = {'\$nin': params.excludeIds};
+    // }
+    // if (params.gender.isNotEmpty) {
+    //   filter['profile_gender'] = {'\$ne': params.gender};
+    // }
+    // final data = {
+    //   'vector': noisyVector,
+    //   'topK': 15,
+    //   'includeMetadata': true,
+    //   'filter': filter,
+    //   'namespace': AppConstant.kPineconeNameSpaceMatchUser,
+    // };
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      throw FirebaseFunctionsException(
+        code: 'unauthenticated',
+        message: 'Login required',
+      );
     }
-    if (params.excludeIds != null && params.excludeIds!.isNotEmpty) {
-      filter['uid'] = {'\$nin': params.excludeIds};
-    }
-    if (params.gender.isNotEmpty) {
-      filter['profile_gender'] = {'\$ne': params.gender};
-    }
-    final data = {
+
+    final functions = FirebaseFunctions.instanceFor(region: 'us-central1');
+    final callable = functions.httpsCallable('queryMatches');
+
+    final response = await callable.call({
       'vector': noisyVector,
-      'topK': 15,
-      'includeMetadata': true,
-      'filter': filter,
-      'namespace': AppConstant.kPineconeNameSpaceMatchUser,
-    };
-    final response = await DioHelper.postData(
-      url: Endpoints.pineconeQueryUrl,
-      data: data,
-      apiKey: AppConstant.pineconeApiKey,
-    );
+      'interestFilter': params.interestFilter,
+      'excludeIds': params.excludeIds,
+      'gender': params.gender,
+    });
+    // final response = await DioHelper.postData(
+    //   url: Endpoints.pineconeQueryUrl,
+    //   data: data,
+    //   apiKey: AppConstant.pineconeApiKey,
+    // );
     final matches = response.data['matches'] as List;
     matches.shuffle();
     final List<MatchUserModel> matchUsers = [];
     for (final match in matches) {
-      final matchUser = MatchUserModel.fromJson(match['metadata']);
+      final matchUser = MatchUserModel.fromJson(
+        Map<String, dynamic>.from(match['metadata']),
+      );
       matchUsers.add(matchUser);
     }
     return matchUsers.map((e) => e.toEntity()).toList();
