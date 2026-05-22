@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:tala_app/core/services/internet_services.dart';
+import 'package:tala_app/core/services/stripe_service.dart';
 import 'package:tala_app/feature/auth/data/data_source/auth_remote_data_source.dart';
 import 'package:tala_app/feature/auth/data/repo/auth_repo_impl.dart';
 import 'package:tala_app/feature/auth/domain/repo/auth_repo.dart';
@@ -41,6 +42,7 @@ import 'package:tala_app/feature/event_details/data/data_source/event_details_re
 import 'package:tala_app/feature/event_details/data/repo/event_details_repo_impl.dart';
 import 'package:tala_app/feature/event_details/domain/repo/event_details_repo.dart';
 import 'package:tala_app/feature/event_details/domain/use_case/create_event_booking_use_case.dart';
+import 'package:tala_app/feature/event_details/domain/use_case/make_payment_use_case.dart';
 import 'package:tala_app/feature/home/data/data_source/home_remote_data_source.dart';
 import 'package:tala_app/feature/home/data/repo/home_repo_impl.dart';
 import 'package:tala_app/feature/home/domain/repo/home_repo.dart';
@@ -67,6 +69,7 @@ import 'package:tala_app/feature/profile_home/domain/use_case/update_profile_use
 final getIt = GetIt.instance;
 void setUpServices() {
   getIt.registerLazySingleton<InternetService>(() => InternetService());
+  getIt.registerLazySingleton<StripeService>(() => StripeService());
   //data source
   getIt.registerLazySingleton<AuthRemoteDataSource>(
     () => AuthRemoteDataSourceImpl(),
@@ -111,7 +114,7 @@ void setUpServices() {
     () => ProfileHomeRepoImpl(getIt()),
   );
   getIt.registerLazySingleton<EventDetailsRepo>(
-    () => EventDetailsRepoImpl(getIt()),
+    () => EventDetailsRepoImpl(getIt(), getIt()),
   );
 
   // UseCases
@@ -153,4 +156,5 @@ void setUpServices() {
   getIt.registerLazySingleton(() => UpdateProfileUseCase(getIt()));
   getIt.registerLazySingleton(() => GetEventsUseCase(getIt()));
   getIt.registerLazySingleton(() => CreateEventBookingUseCase(getIt()));
+  getIt.registerLazySingleton(() => MakePaymentUseCase(getIt()));
 }

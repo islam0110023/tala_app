@@ -3,9 +3,6 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:tala_app/core/model/user_model.dart';
-import 'package:tala_app/core/network/dio_end_piont.dart';
-import 'package:tala_app/core/network/dio_helper.dart';
-import 'package:tala_app/core/utils/constants.dart';
 import 'package:tala_app/feature/profile/domain/params/pinecone_param.dart';
 
 abstract class ProfileRemoteDataSource {
@@ -56,21 +53,37 @@ class ProfileRemoteDataSourceImpl extends ProfileRemoteDataSource {
 
   @override
   Future<Unit> storeVectorInPinecone(PineconeParam param) async {
-    final data = {
-      'vectors': [
-        {
-          'id': param.user.uid,
-          'values': param.vector,
-          'metadata': param.user.toMapPinecone(),
-        },
-      ],
-      'namespace': AppConstant.kPineconeNameSpaceMatchUser,
-    };
-    await DioHelper.postData(
-      url: Endpoints.pineconeIndexUrl,
-      data: data,
-      apiKey: AppConstant.pineconeApiKey,
-    );
+    // final data = {
+    //   'vectors': [
+    //     {
+    //       'id': param.user.uid,
+    //       'values': param.vector,
+    //       'metadata': param.user.toMapPinecone(),
+    //     },
+    //   ],
+    //   'namespace': AppConstant.kPineconeNameSpaceMatchUser,
+    // };
+    // await DioHelper.postData(
+    //   url: Endpoints.pineconeIndexUrl,
+    //   data: data,
+    //   apiKey: AppConstant.pineconeApiKey,
+    // );
+    // return unit;
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      throw FirebaseFunctionsException(
+        code: 'unauthenticated',
+        message: 'Login required',
+      );
+    }
+    final functions = FirebaseFunctions.instanceFor(region: 'us-central1');
+    final callable = functions.httpsCallable('storeVector');
+    await callable.call({
+      'values': param.vector,
+      'id': param.user.uid,
+      'metadata': param.user.toMapPinecone(),
+    });
+
     return unit;
   }
 }

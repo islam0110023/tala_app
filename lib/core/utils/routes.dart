@@ -26,6 +26,8 @@ import 'package:tala_app/feature/dating/presentation/manager/get_matches_user/ge
 import 'package:tala_app/feature/dating/presentation/manager/get_user_vector/get_user_vector_cubit.dart';
 import 'package:tala_app/feature/dating/presentation/manager/request_connection/request_connection_cubit.dart';
 import 'package:tala_app/feature/event_details/presentation/manager/booking_event_cubit/booking_event_cubit.dart';
+import 'package:tala_app/feature/event_details/presentation/manager/stripe_cubit/stripe_cubit.dart';
+import 'package:tala_app/feature/event_details/presentation/view/confirm_payment.dart';
 import 'package:tala_app/feature/event_details/presentation/view/event_details_screen.dart';
 import 'package:tala_app/feature/home/presentation/manager/event_cubit/event_cubit.dart';
 import 'package:tala_app/feature/home/presentation/manager/home_cubit/home_cubit.dart';
@@ -84,6 +86,7 @@ class AppRoutes {
   static const updateProfileScreen = '/update_profile_screen';
   static final eventDetails = '/event_details';
   static final favoriteEventScreen = '/favorite_event_screen';
+  static final confirmPayment = '/confirm_payment';
 
   static final route = GoRouter(
     navigatorKey: navigatorKey,
@@ -310,8 +313,11 @@ class AppRoutes {
       ),
       GoRoute(
         path: eventDetails,
-        builder: (context, state) => BlocProvider(
-          create: (context) => BookingEventCubit(getIt()),
+        builder: (context, state) => MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (context) => BookingEventCubit(getIt())),
+            BlocProvider(create: (context) => StripeCubit(getIt())),
+          ],
           child: const EventDetailsScreen(),
         ),
       ),
@@ -321,6 +327,10 @@ class AppRoutes {
           create: (context) => EventFavoriteCubit(),
           child: const FavoriteEventScreen(),
         ),
+      ),
+      GoRoute(
+        path: confirmPayment,
+        builder: (context, state) => const ConfirmPayment(),
       ),
     ],
   );

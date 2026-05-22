@@ -20,7 +20,7 @@ class BookingEventCubit extends Cubit<BookingEventState> {
     );
     result.fold(
       (failure) => emit(BookingEventFailure(failure.errMessage)),
-      (data) => emit(BookingEventSuccess(data)),
+      (data) { emit(BookingEventSuccess(data));},
     );
   }
 }

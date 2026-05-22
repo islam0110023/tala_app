@@ -5,12 +5,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:tala_app/core/db/cache_helper/cache_helper.dart';
 import 'package:tala_app/core/network/dio_helper.dart';
 import 'package:tala_app/core/services/notification_service/local_notification_service.dart';
 import 'package:tala_app/core/services/notification_service/push_notification_service.dart';
+import 'package:tala_app/core/services/stripe_service.dart';
 import 'package:tala_app/core/utils/app_color.dart';
 import 'package:tala_app/core/utils/constants.dart';
 import 'package:tala_app/core/utils/routes.dart';
@@ -37,7 +39,6 @@ void main() async {
   ]);
   setUpServices();
   Bloc.observer = AppBlocObserver();
-
   await Future.wait([
     LocalNotificationServices.init(),
     PushNotificationsServices.init(),

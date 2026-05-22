@@ -1,13 +1,13 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tala_app/core/db/cache_helper/cache_helper.dart';
 import 'package:tala_app/core/services/notification_service/push_notification_service.dart';
+import 'package:tala_app/core/services/stripe_service.dart';
 import 'package:tala_app/core/utils/app_color.dart';
 import 'package:tala_app/core/utils/constants.dart';
 import 'package:tala_app/core/utils/routes.dart';
-import 'package:tala_app/feature/auth/presentation/manager/get_user_complete_cubit/get_user_complete_cubit.dart';
 import 'package:tala_app/feature/splash_screen/presentation/view/widget/custom_layout_splash_ipad.dart';
 import 'package:tala_app/feature/splash_screen/presentation/view/widget/custom_layout_splash_mobile.dart';
 
@@ -29,6 +29,7 @@ class _SplashScreenBodyState extends State<SplashScreenBody> {
   void navigateToOnboarding() async {
     await Future.delayed(const Duration(seconds: AppConstant.kDurationSplash));
     if (!mounted) return;
+
 
     final User? user = FirebaseAuth.instance.currentUser;
     if (user != null) {

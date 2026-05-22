@@ -5,10 +5,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tala_app/core/utils/app_color.dart';
 import 'package:tala_app/core/utils/constants.dart';
+import 'package:tala_app/core/utils/routes.dart';
 import 'package:tala_app/core/utils/styling.dart';
 import 'package:tala_app/core/widget/custom_arrow_back.dart';
 import 'package:tala_app/core/widget/custom_button.dart';
 import 'package:tala_app/feature/event_details/presentation/manager/booking_event_cubit/booking_event_cubit.dart';
+import 'package:tala_app/feature/event_details/presentation/manager/stripe_cubit/stripe_cubit.dart';
 import 'package:tala_app/feature/home/data/model/event_model/event_model.dart';
 
 class EventDetailsScreenBody extends StatelessWidget {
@@ -251,30 +253,51 @@ class EventDetailsScreenBody extends StatelessWidget {
           const RSizedBox(height: 24),
           CustomButton(
             onTap: () {
-              context.read<BookingEventCubit>().createEventBooking(
-                eventId: event.id,
-                numberOfTicket: 1,
-              );
+              context.read<StripeCubit>().makePayment(bookingId: event.id);
             },
             name: 'Book Now',
           ),
           const RSizedBox(height: 32),
-          BlocListener<BookingEventCubit, BookingEventState>(
-            listener: (context, state) {
-              if (state is BookingEventSuccess) {
+          // BlocListener<BookingEventCubit, BookingEventState>(
+          //   listener: (context, state) {
+          //     if (state is BookingEventSuccess) {
+          //
+          //     }
+          //     if (state is BookingEventLoading) {
+          //       AppConstant.showLoadingDialog(context);
+          //     }
+          //     if (state is BookingEventFailure) {
+          //       if (context.canPop()) {
+          //         context.pop();
+          //       }
+          //       AppConstant.buildShowSnackBar(context, state.errMessage);
+          //     }
+          //   },
+          //   child: const SizedBox.shrink(),
+          // ),
+          BlocListener<StripeCubit, StripeState>(
+            listener: (BuildContext context, StripeState state) {
+              if (state is StripeLoading) {
+                AppConstant.showLoadingDialog(context);
+              }
+              if (state is StripeSuccess) {
                 if (context.canPop()) {
                   context.pop();
                 }
-                print(state.data.toString());
+                context.replace(AppRoutes.confirmPayment);
               }
-              if (state is BookingEventLoading) {
-                AppConstant.showLoadingDialog(context);
-              }
-              if (state is BookingEventFailure) {
+              if (state is StripeFailure) {
                 if (context.canPop()) {
                   context.pop();
                 }
                 AppConstant.buildShowSnackBar(context, state.errMessage);
+              }
+              if (state is StripeSecret) {
+                if (context.canPop()) {
+                  context.pop();
+                }
+                AppConstant.buildShowSnackBar(context, 'Event is already booked');
+
               }
             },
             child: const SizedBox.shrink(),

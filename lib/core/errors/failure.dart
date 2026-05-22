@@ -41,24 +41,68 @@ class AppFailure extends Failure {
     if (error is FirebaseFunctionsException) {
       switch (error.code) {
         case 'permission-denied':
-          return AppFailure(LocaleKeys.dailyMessageLimitReached.tr());
+          return const AppFailure('Permission denied');
 
         case 'unauthenticated':
-          return AppFailure(LocaleKeys.loginRequired.tr());
+          return const AppFailure('You must login first');
 
         case 'not-found':
-          return AppFailure(LocaleKeys.userNotFound.tr());
+          return const AppFailure('Requested resource not found');
+
+        case 'already-exists':
+          return const AppFailure('Data already exists');
+
+        case 'invalid-argument':
+          return const AppFailure('Invalid request data');
 
         case 'failed-precondition':
-          return AppFailure(LocaleKeys.noFreePlanAvailable.tr());
+          return const AppFailure('Operation cannot be completed now');
+
+        case 'aborted':
+          return const AppFailure('Operation aborted');
+
+        case 'out-of-range':
+          return const AppFailure('Value out of allowed range');
+
+        case 'unimplemented':
+          return const AppFailure('Feature not implemented');
 
         case 'internal':
-          return AppFailure(LocaleKeys.serverError.tr());
-        case 'unknown':
-          return AppFailure(LocaleKeys.unexpected.tr());
-        default:
-          return AppFailure(LocaleKeys.unexpected.tr());
+          return const AppFailure('Internal server error');
 
+        case 'unavailable':
+          return const AppFailure('Service temporarily unavailable');
+
+        case 'data-loss':
+          return const AppFailure('Data loss occurred');
+
+        case 'deadline-exceeded':
+          return const AppFailure('Request timeout');
+
+        case 'resource-exhausted':
+          return const AppFailure('Too many requests');
+
+        case 'cancelled':
+          return const AppFailure('Operation cancelled');
+
+        case 'unknown':
+          return const AppFailure('Unknown error occurred');
+
+        // Stripe custom errors from your backend
+        case 'payment-invalid-argument':
+          return const AppFailure('Invalid payment request');
+
+        case 'payment-not-found':
+          return const AppFailure('Payment or booking not found');
+
+        case 'payment-permission-denied':
+          return const AppFailure('You are not allowed to perform this payment');
+
+        case 'payment-failed-precondition':
+          return const AppFailure('Payment cannot be completed');
+
+        default:
+          return AppFailure(error.message ?? 'Unexpected error occurred');
       }
     }
 

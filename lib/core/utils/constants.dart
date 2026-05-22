@@ -22,11 +22,6 @@ abstract class AppConstant {
   static const kFontFamily2 = 'Lato';
   static const kFontFamilyInter = 'Inter';
   static const kDurationSplash = 2;
-  static const pineconeApiKey =
-      'pcsk_BPAiy_BFB9iHbBLspoV4MHyYBkr7NWhhNdDTu7zv5AM4Ew6BFtbmukZw9QVYi1uEvNYmr';
-
-  static const apiKeyOpenAi =
-      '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';
   static const kPineconeNameSpaceMatchUser = 'match_user';
   static const kKeySaveScroll = 'save_scroll';
   static const kUserIsComplete = 'user_is_complete';

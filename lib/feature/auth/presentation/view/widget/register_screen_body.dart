@@ -48,6 +48,7 @@ class RegisterScreenBody extends StatelessWidget {
                   GoRouter.of(context).pop();
                 },
               ),
+              SizedBox(height: AppDimensions.h47),
             ],
           ),
         ),
