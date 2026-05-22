@@ -3,11 +3,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:tala_app/core/services/internet_services.dart';
 import 'package:tala_app/core/utils/app_dimensions.dart';
 import 'package:tala_app/core/utils/constants.dart';
 import 'package:tala_app/core/utils/routes.dart';
-import 'package:tala_app/core/utils/service_locator.dart';
 import 'package:tala_app/core/widget/custom_button.dart';
 import 'package:tala_app/feature/auth/presentation/manager/save_user_auth_cubit/save_user_auth_cubit.dart';
 import 'package:tala_app/feature/auth/presentation/view/widget/check_agree_terms.dart';
@@ -31,6 +29,7 @@ class _CustomFormCompleteSocialRegisterState
   late TextEditingController yourNameController;
   late TextEditingController lastNameController;
   late TextEditingController phoneNumberController;
+  bool isChecked = false;
 
   @override
   void initState() {
@@ -80,7 +79,13 @@ class _CustomFormCompleteSocialRegisterState
                 lastNameController: lastNameController,
                 phoneNumberController: phoneNumberController,
               ),
-              const CheckAgreeTerms(),
+              CheckAgreeTerms(
+                onChanged: (value) {
+                  setState(() {
+                    isChecked = value!;
+                  });
+                },
+              ),
               SizedBox(height: AppDimensions.h51),
               CustomButton(
                 onTap: () {

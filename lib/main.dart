@@ -5,14 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:tala_app/core/db/cache_helper/cache_helper.dart';
 import 'package:tala_app/core/network/dio_helper.dart';
 import 'package:tala_app/core/services/notification_service/local_notification_service.dart';
 import 'package:tala_app/core/services/notification_service/push_notification_service.dart';
-import 'package:tala_app/core/services/stripe_service.dart';
 import 'package:tala_app/core/utils/app_color.dart';
 import 'package:tala_app/core/utils/constants.dart';
 import 'package:tala_app/core/utils/routes.dart';
@@ -34,7 +32,7 @@ void main() async {
 
     GoogleSignIn.instance.initialize(
       serverClientId:
-          '665998326850-4j6p02pe9k0vdiujmio5dqcrbe3sstup.apps.googleusercontent.com',
+          '810501646822-0sdqucjf8k1di8p31uq3ts5ncm5vdns7.apps.googleusercontent.com',
     ),
   ]);
   setUpServices();

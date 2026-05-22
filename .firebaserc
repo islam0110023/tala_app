@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "tala-app-1"
-  }
+    "default": "tala-app-1",
+    "client": "tala-app-e8f0e"
+  },
+  "targets": {},
+  "etags": {}
 }

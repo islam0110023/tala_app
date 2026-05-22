@@ -307,7 +307,7 @@ abstract class AppConstant {
     final result = await FlutterImageCompress.compressAndGetFile(
       file.absolute.path,
       '${file.path}_profile.webp',
-      quality: 60,
+      quality: 40,
       minWidth: 700,
       minHeight: 1080,
       format: CompressFormat.webp,

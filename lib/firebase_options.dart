@@ -50,19 +50,23 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyB4AbpBfhe-XqJq6sOjW0cz9dpLxE4fiFg',
-    appId: '1:665998326850:android:07957b4c804a99037201db',
-    messagingSenderId: '665998326850',
-    projectId: 'tala-app-1',
-    storageBucket: 'tala-app-1.firebasestorage.app',
+    apiKey: 'AIzaSyAAsYC2f4uXXupGp3sCLsL87uqoP2qeetw',
+    appId: '1:810501646822:android:e2db2998aa80cc30854e27',
+    messagingSenderId: '810501646822',
+    projectId: 'tala-app-e8f0e',
+    databaseURL: 'https://tala-app-e8f0e-default-rtdb.firebaseio.com',
+    storageBucket: 'tala-app-e8f0e.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDvkWJOtC5d73xr1ahn7xNgD3X6QwfPW5o',
-    appId: '1:665998326850:ios:aa75c9fb535f1b2f7201db',
-    messagingSenderId: '665998326850',
-    projectId: 'tala-app-1',
-    storageBucket: 'tala-app-1.firebasestorage.app',
+    apiKey: 'AIzaSyCmhKzjq3Em4p09aK7ADCHUlEi4RlgBHMU',
+    appId: '1:810501646822:ios:64540b47811fa927854e27',
+    messagingSenderId: '810501646822',
+    projectId: 'tala-app-e8f0e',
+    databaseURL: 'https://tala-app-e8f0e-default-rtdb.firebaseio.com',
+    storageBucket: 'tala-app-e8f0e.firebasestorage.app',
+    iosClientId: '810501646822-ta4j8qt8k8i10lvciqdd9g7ahkcubvva.apps.googleusercontent.com',
     iosBundleId: 'com.example.talaApp',
   );
+
 }

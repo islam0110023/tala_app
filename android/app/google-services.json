@@ -1,49 +1,35 @@
 {
   "project_info": {
-    "project_number": "665998326850",
-    "project_id": "tala-app-1",
-    "storage_bucket": "tala-app-1.firebasestorage.app"
+    "project_number": "810501646822",
+    "firebase_url": "https://tala-app-e8f0e-default-rtdb.firebaseio.com",
+    "project_id": "tala-app-e8f0e",
+    "storage_bucket": "tala-app-e8f0e.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:665998326850:android:07957b4c804a99037201db",
+        "mobilesdk_app_id": "1:810501646822:android:e2db2998aa80cc30854e27",
         "android_client_info": {
           "package_name": "com.example.tala_app"
         }
       },
       "oauth_client": [
         {
-          "client_id": "665998326850-ms7mkf5778k25gt2gkr88vcb15k1fukk.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.example.tala_app",
-            "certificate_hash": "9a8c80b9260b5dca1271aa61d2a7800e2d2b7e2d"
-          }
-        },
-        {
-          "client_id": "665998326850-4j6p02pe9k0vdiujmio5dqcrbe3sstup.apps.googleusercontent.com",
+          "client_id": "810501646822-0sdqucjf8k1di8p31uq3ts5ncm5vdns7.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyB4AbpBfhe-XqJq6sOjW0cz9dpLxE4fiFg"
+          "current_key": "AIzaSyAAsYC2f4uXXupGp3sCLsL87uqoP2qeetw"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "665998326850-4j6p02pe9k0vdiujmio5dqcrbe3sstup.apps.googleusercontent.com",
+              "client_id": "810501646822-0sdqucjf8k1di8p31uq3ts5ncm5vdns7.apps.googleusercontent.com",
               "client_type": 3
-            },
-            {
-              "client_id": "665998326850-egd6g2g1tmsrug4nvuspro8r46k2neut.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.example.talaApp"
-              }
             }
           ]
         }
