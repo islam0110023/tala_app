@@ -96,13 +96,15 @@ class AppFailure extends Failure {
           return const AppFailure('Payment or booking not found');
 
         case 'payment-permission-denied':
-          return const AppFailure('You are not allowed to perform this payment');
+          return const AppFailure(
+            'You are not allowed to perform this payment',
+          );
 
         case 'payment-failed-precondition':
           return const AppFailure('Payment cannot be completed');
 
         default:
-          return AppFailure(error.message ?? 'Unexpected error occurred');
+          return const AppFailure('Unexpected error occurred');
       }
     }
 

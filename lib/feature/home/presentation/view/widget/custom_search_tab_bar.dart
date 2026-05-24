@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tala_app/core/utils/app_color.dart';
 import 'package:tala_app/core/utils/app_dimensions.dart';
 import 'package:tala_app/core/utils/styling.dart';
+import 'package:tala_app/feature/home/presentation/manager/event_cubit/event_cubit.dart';
 import 'package:tala_app/generated/locale_keys.g.dart';
 
 class CustomHomeSearch extends StatelessWidget {
@@ -23,6 +25,9 @@ class CustomHomeSearch extends StatelessWidget {
           ],
         ),
         child: TextField(
+          onChanged: (value) {
+            context.read<EventCubit>().searchEvents(value);
+          },
           decoration: InputDecoration(
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppDimensions.r25),
